@@ -1,0 +1,19 @@
+{
+  "name": "ha-freezer-card",
+  "version": "1.0.0",
+  "description": "Illustrated Lovelace cards for Home Assistant freezers: temperature monitoring, door-opening tracking, temperature excursion durations and 30-day incident history.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node --check dist/freezer-card.js",
+    "test": "node --test test/*.test.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "acorn": "^8.19.0",
+    "css-tree": "^3.2.1",
+    "playwright": "^1.65.1"
+  }
+}
