@@ -1,5 +1,5 @@
 // ---------------------------------------------------------------------------
-// SVG illustrations: sculpted upright & chest freezer with frost drawers & mist
+// SVG illustrations: realistic brushed-steel/enamel upright & chest freezer
 // ---------------------------------------------------------------------------
 import { clamp } from "./helpers.js";
 
@@ -14,97 +14,121 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
   const mistSvg = mist
     ? `
       <g class="fz-mist">
-        <path d="M 96 26 Q 106 23 111 29" fill="none" stroke="var(--fz-frost)" stroke-width="1.8" stroke-linecap="round" class="fz-m1"/>
-        <path d="M 98 38 Q 109 35 115 42" fill="none" stroke="var(--fz-frost)" stroke-width="1.8" stroke-linecap="round" class="fz-m2"/>
-        <path d="M 95 50 Q 106 48 111 54" fill="none" stroke="var(--fz-frost)" stroke-width="1.5" stroke-linecap="round" class="fz-m3"/>
+        <path d="M 97 25 Q 108 21 113 28" fill="none" stroke="url(#fz-mist-g)" stroke-width="2" stroke-linecap="round" class="fz-m1"/>
+        <path d="M 99 38 Q 112 34 117 42" fill="none" stroke="url(#fz-mist-g)" stroke-width="2" stroke-linecap="round" class="fz-m2"/>
+        <path d="M 96 51 Q 108 48 113 55" fill="none" stroke="url(#fz-mist-g)" stroke-width="1.6" stroke-linecap="round" class="fz-m3"/>
       </g>
     `
     : "";
 
+  const defs = `
+    <defs>
+      <linearGradient id="fz-metal" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="var(--fz-door)"/>
+        <stop offset="65%" stop-color="var(--fz-body)"/>
+        <stop offset="100%" stop-color="var(--fz-wall-b)"/>
+      </linearGradient>
+      <linearGradient id="fz-handle-g" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#94a3b8"/>
+        <stop offset="50%" stop-color="#f8fafc"/>
+        <stop offset="100%" stop-color="#475569"/>
+      </linearGradient>
+      <radialGradient id="fz-cold-in" cx="50%" cy="25%" r="70%">
+        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+        <stop offset="60%" stop-color="${tint}" stop-opacity="0.32"/>
+        <stop offset="100%" stop-color="var(--fz-body)" stop-opacity="0.9"/>
+      </radialGradient>
+      <linearGradient id="fz-mist-g" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="var(--fz-frost)" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="var(--fz-frost)" stop-opacity="0.1"/>
+      </linearGradient>
+    </defs>
+  `;
+
   if (model.freezerType === "chest") {
-    const lidTransform = doorOpen ? ` transform="rotate(-18 23 26)"` : "";
+    const lidTransform = doorOpen ? ` transform="rotate(-19 22 25)"` : "";
     return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-      <defs>
-        <linearGradient id="fz-chest-g" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="var(--fz-door)"/>
-          <stop offset="100%" stop-color="var(--fz-body)"/>
-        </linearGradient>
-      </defs>
+      ${defs}
       ${
         doorOpen
-          ? `<rect x="27" y="24" width="66" height="8" rx="1.5" fill="${tint}" opacity="0.4" stroke="var(--fz-stroke)" stroke-width="1"/>
-             <rect x="30" y="25.5" width="24" height="5" rx="1" fill="var(--fz-door)" stroke="var(--fz-stroke)" stroke-width="0.7" opacity="0.9"/>
-             <rect x="57" y="25.5" width="20" height="5" rx="1" fill="#bae6fd" opacity="0.6"/>`
+          ? `<rect x="26" y="23.5" width="68" height="8" rx="1.5" fill="url(#fz-cold-in)" stroke="var(--fz-stroke)" stroke-width="0.9"/>
+             <rect x="29" y="25" width="24" height="5" rx="1" fill="#f8fafc" stroke="var(--fz-stroke)" stroke-width="0.6" opacity="0.9"/>
+             <rect x="56" y="25.5" width="16" height="4.5" rx="1" fill="#7dd3fc" opacity="0.75"/>
+             <rect x="74" y="25.5" width="15" height="4.5" rx="1" fill="#bae6fd" opacity="0.85"/>`
           : ""
       }
-      <!-- Chest body & feet flush on floor -->
-      <rect x="23" y="29" width="74" height="40" rx="4.5" fill="url(#fz-chest-g)" stroke="var(--fz-stroke)" stroke-width="1.5"/>
-      <rect x="27" y="33" width="66" height="32" rx="2.5" fill="${tint}" opacity="0.16"/>
-      <rect x="28" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
-      <rect x="84" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
-      <!-- Hinged lid with gasket -->
+      <!-- Chest cabinet with 3D right bevel, bottom vent grille & rubber feet -->
+      <rect x="22" y="28.5" width="76" height="40.5" rx="4" fill="url(#fz-metal)" stroke="var(--fz-stroke)" stroke-width="1.3"/>
+      <rect x="93" y="30" width="4" height="37.5" rx="1.5" fill="#000000" opacity="0.09"/>
+      <rect x="72" y="59" width="18" height="5" rx="1" fill="var(--fz-stroke)" opacity="0.35"/>
+      <rect x="27" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
+      <rect x="85" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
+      <!-- Heavy insulated lid with rubber gasket & chrome handle -->
       <g${lidTransform}>
-        <rect x="21" y="20" width="78" height="9.5" rx="3" fill="var(--fz-door)" stroke="var(--fz-stroke)" stroke-width="1.5"/>
-        <line x1="23" y1="28" x2="97" y2="28" stroke="var(--fz-stroke)" stroke-width="1" opacity="0.45"/>
-        <rect x="50" y="23.2" width="20" height="2.6" rx="1.2" fill="var(--fz-handle)"/>
+        <rect x="20" y="19.5" width="80" height="9.5" rx="3" fill="var(--fz-door)" stroke="var(--fz-stroke)" stroke-width="1.3"/>
+        <line x1="22" y1="27.8" x2="98" y2="27.8" stroke="var(--fz-stroke)" stroke-width="1.1" opacity="0.5"/>
+        <rect x="49" y="22.5" width="22" height="3" rx="1.3" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.5"/>
       </g>
-      <!-- Digital control panel -->
-      <rect x="32" y="42" width="28" height="14" rx="3" fill="var(--fz-screen)" stroke="var(--fz-stroke)" stroke-width="0.8"/>
-      <circle cx="37" cy="49" r="1.5" fill="${tint}"/>
-      <text x="49" y="52" text-anchor="middle" font-size="8" font-weight="700" fill="${tint}">${tempBadge}</text>
-      <!-- Crystal snowflake emblem -->
-      <path d="M 79 42 v 12 M 73.8 45 l 10.4 6 M 84.2 45 l -10.4 6" stroke="${tint}" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
+      <!-- Dark-glass OLED readout panel -->
+      <rect x="30" y="39" width="30" height="14.5" rx="3" fill="#0f172a" stroke="var(--fz-stroke)" stroke-width="0.8"/>
+      <circle cx="35.5" cy="46.2" r="1.6" fill="${tint}"/>
+      <text x="48.5" y="49.5" text-anchor="middle" font-size="8.2" font-weight="700" fill="${tint}">${tempBadge}</text>
+      <!-- Crystal frost mark -->
+      <path d="M 79 39 v 12 M 73.8 42 l 10.4 6 M 84.2 42 l -10.4 6" stroke="${tint}" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
       ${mistSvg}
     </svg>`;
   }
 
   const closedDoor = `
-    <rect x="34" y="6" width="52" height="63" rx="5.5" fill="url(#fz-up-g)" stroke="var(--fz-stroke)" stroke-width="1.5"/>
-    <!-- Subtle specular sheen -->
-    <polygon points="39,9 51,9 43,66 37,66" fill="#ffffff" opacity="0.16"/>
-    <!-- Upper/lower compartment seam -->
-    <line x1="36" y1="27" x2="84" y2="27" stroke="var(--fz-stroke)" stroke-width="1" opacity="0.35"/>
-    <!-- Brushed metallic handles -->
-    <rect x="39" y="13" width="3.2" height="10" rx="1.5" fill="var(--fz-handle)"/>
-    <rect x="39" y="33" width="3.2" height="20" rx="1.5" fill="var(--fz-handle)"/>
-    <!-- Digital LED readout -->
-    <rect x="52" y="12" width="27" height="12" rx="2.8" fill="var(--fz-screen)" stroke="var(--fz-stroke)" stroke-width="0.8"/>
-    <circle cx="56.5" cy="18" r="1.4" fill="${tint}"/>
-    <text x="68" y="21" text-anchor="middle" font-size="7.8" font-weight="700" fill="${tint}">${tempBadge}</text>
-    <!-- Snowflake emblem -->
-    <path d="M 60 40 v 12 M 54.8 43 l 10.4 6 M 65.2 43 l -10.4 6" stroke="${tint}" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
+    <rect x="33" y="6" width="54" height="62.5" rx="5" fill="url(#fz-metal)" stroke="var(--fz-stroke)" stroke-width="1.3"/>
+    <!-- 3D right bevel & glossy reflection -->
+    <rect x="82.5" y="8" width="3.5" height="58.5" rx="1.5" fill="#000000" opacity="0.08"/>
+    <polygon points="39,8 54,8 44,66 37,66" fill="#ffffff" opacity="0.22"/>
+    <!-- Compartment seam & recessed bottom vent -->
+    <line x1="35" y1="26.5" x2="85" y2="26.5" stroke="var(--fz-stroke)" stroke-width="0.9" opacity="0.32"/>
+    <line x1="40" y1="66" x2="80" y2="66" stroke="var(--fz-stroke)" stroke-width="1.2" opacity="0.3" stroke-dasharray="2.5 1.5"/>
+    <!-- Tubular stainless steel handles -->
+    <rect x="38" y="12.5" width="3.4" height="10.5" rx="1.5" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.5"/>
+    <rect x="38" y="32" width="3.4" height="22" rx="1.5" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.5"/>
+    <!-- Dark-glass OLED control panel -->
+    <rect x="52" y="11.5" width="28" height="12.5" rx="2.8" fill="#0f172a" stroke="var(--fz-stroke)" stroke-width="0.8"/>
+    <circle cx="56.8" cy="17.8" r="1.5" fill="${tint}"/>
+    <text x="69" y="21" text-anchor="middle" font-size="8" font-weight="700" fill="${tint}">${tempBadge}</text>
+    <!-- Crystal snowflake -->
+    <path d="M 60 39 v 13 M 54.4 42.2 l 11.2 6.5 M 65.6 42.2 l -11.2 6.5" stroke="${tint}" stroke-width="1.5" stroke-linecap="round" opacity="0.88"/>
   `;
 
   const openDoor = `
-    <!-- Three translucent frosted drawers inside illuminated cabinet -->
-    <rect x="38" y="11" width="44" height="15" rx="2.2" fill="var(--fz-door)" opacity="0.78" stroke="var(--fz-stroke)" stroke-width="0.9"/>
-    <rect x="53" y="16.5" width="14" height="2.4" rx="1" fill="var(--fz-handle)" opacity="0.65"/>
-    <rect x="38" y="29" width="44" height="16" rx="2.2" fill="var(--fz-door)" opacity="0.78" stroke="var(--fz-stroke)" stroke-width="0.9"/>
-    <rect x="53" y="35" width="14" height="2.4" rx="1" fill="var(--fz-handle)" opacity="0.65"/>
-    <rect x="38" y="48" width="44" height="17" rx="2.2" fill="var(--fz-door)" opacity="0.78" stroke="var(--fz-stroke)" stroke-width="0.9"/>
-    <rect x="53" y="54.5" width="14" height="2.4" rx="1" fill="var(--fz-handle)" opacity="0.65"/>
-    <!-- 3D swung-open door on left hinges with door racks -->
-    <polygon points="34,6 15,11 15,64 34,69" fill="var(--fz-door)" stroke="var(--fz-stroke)" stroke-width="1.5" stroke-linejoin="round"/>
-    <line x1="18" y1="26" x2="31" y2="24" stroke="var(--fz-stroke)" stroke-width="1.2" opacity="0.45"/>
-    <line x1="18" y1="45" x2="31" y2="44" stroke="var(--fz-stroke)" stroke-width="1.2" opacity="0.45"/>
-    <rect x="17.5" y="29" width="2.5" height="15" rx="1.2" fill="var(--fz-handle)"/>
+    <!-- Illuminated interior LED bar -->
+    <rect x="42" y="8.5" width="36" height="2" rx="1" fill="#ffffff" opacity="0.9"/>
+    <!-- 3 translucent acrylic freezer drawers with frozen food packs inside -->
+    <rect x="37" y="12" width="46" height="14.5" rx="2" fill="#e0f2fe" opacity="0.55" stroke="var(--fz-stroke)" stroke-width="0.8"/>
+    <rect x="41" y="16" width="14" height="7" rx="1" fill="#bae6fd" opacity="0.85"/>
+    <rect x="58" y="15" width="18" height="8" rx="1" fill="#fef3c7" opacity="0.78"/>
+    <rect x="53" y="17.5" width="14" height="2.4" rx="1" fill="var(--fz-handle)"/>
+    <rect x="37" y="29" width="46" height="16" rx="2" fill="#e0f2fe" opacity="0.55" stroke="var(--fz-stroke)" stroke-width="0.8"/>
+    <rect x="42" y="34" width="18" height="8" rx="1" fill="#fed7aa" opacity="0.72"/>
+    <rect x="63" y="33" width="15" height="9" rx="1" fill="#bbf7d0" opacity="0.7"/>
+    <rect x="53" y="35.5" width="14" height="2.4" rx="1" fill="var(--fz-handle)"/>
+    <rect x="37" y="48" width="46" height="17" rx="2" fill="#e0f2fe" opacity="0.55" stroke="var(--fz-stroke)" stroke-width="0.8"/>
+    <rect x="41" y="53" width="22" height="9" rx="1" fill="#93c5fd" opacity="0.7"/>
+    <rect x="53" y="55" width="14" height="2.4" rx="1" fill="var(--fz-handle)"/>
+    <!-- 3D swung-open door on left hinges with door balconies -->
+    <polygon points="33,6 13,11 13,64 33,68.5" fill="url(#fz-metal)" stroke="var(--fz-stroke)" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M16 26 L30 23.5 V27 L16 29.5 Z M16 45 L30 43.5 V47 L16 48.5 Z" fill="#e0f2fe" opacity="0.75" stroke="var(--fz-stroke)" stroke-width="0.6"/>
+    <rect x="16" y="30" width="2.6" height="14" rx="1.2" fill="url(#fz-handle-g)"/>
     <!-- Digital display -->
-    <rect x="52" y="12.5" width="26" height="11" rx="2.5" fill="var(--fz-screen)"/>
-    <text x="65" y="20.5" text-anchor="middle" font-size="7.5" font-weight="700" fill="${tint}">${tempBadge}</text>
+    <rect x="53" y="12" width="26" height="11" rx="2.5" fill="#0f172a"/>
+    <text x="66" y="20" text-anchor="middle" font-size="7.5" font-weight="700" fill="${tint}">${tempBadge}</text>
   `;
 
   return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
-    <defs>
-      <linearGradient id="fz-up-g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="var(--fz-door)"/>
-        <stop offset="100%" stop-color="var(--fz-body)"/>
-      </linearGradient>
-    </defs>
-    <!-- Cabinet & rubber feet flush on ground -->
-    <rect x="34" y="6" width="52" height="63" rx="5.5" fill="var(--fz-body)" stroke="var(--fz-stroke)" stroke-width="1.5"/>
-    <rect x="37" y="9.5" width="46" height="56.5" rx="3" fill="${tint}" opacity="0.22"/>
-    <rect x="39" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
-    <rect x="73" y="69" width="8" height="5" rx="1.2" fill="var(--fz-stroke)"/>
+    ${defs}
+    <!-- Cabinet & rubber leveling feet flush on floor -->
+    <rect x="33" y="6" width="54" height="62.5" rx="5" fill="var(--fz-body)" stroke="var(--fz-stroke)" stroke-width="1.3"/>
+    <rect x="35.5" y="8.5" width="49" height="57.5" rx="3" fill="url(#fz-cold-in)"/>
+    <rect x="38" y="68.5" width="8" height="5.5" rx="1.2" fill="var(--fz-stroke)"/>
+    <rect x="74" y="68.5" width="8" height="5.5" rx="1.2" fill="var(--fz-stroke)"/>
     ${doorOpen ? openDoor : closedDoor}
     ${mistSvg}
   </svg>`;
