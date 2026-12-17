@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 - 2026-12-17
+
+### Fixes
+
+- Replace the README header icon with the official tinted MDI badge (`mdi:fridge`) matching the card family.
+- Document all animated freezer door and alarm states under **Screenshots -> Animations** in `README.md`.
+
 ## 1.0.0 - 2026-12-17
 
 ### Features
