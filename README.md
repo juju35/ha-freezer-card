@@ -139,7 +139,7 @@ door_alert_sec: 120
 
 | State | Light | Dark |
 |---|---|---|
-| Door open — ajar lid and escaping cold mist wisps | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open.gif" alt="door open animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open-dark.gif" alt="door open animation, dark" width="400"> |
+| Door open — kitchen scene, twinkling frost sparkles, cold underflow, evaporator fan and escaping mist | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open.gif" alt="door open animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open-dark.gif" alt="door open animation, dark" width="400"> |
 
 ### Freezer
 
