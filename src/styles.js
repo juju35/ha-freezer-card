@@ -121,19 +121,23 @@ export const STYLE = `
   .rbtn .icon { width: 17px; height: 17px; }
   .rbtn:hover { color: var(--primary-text-color); }
 
-  .fz-m1 { animation: fz-drift 2s ease-in-out infinite; }
-  .fz-m2 { animation: fz-drift 2s ease-in-out .5s infinite; }
-  .fz-m3 { animation: fz-drift 2s ease-in-out 1s infinite; }
+  .fz-m1 { animation: fz-drift 2s ease-out infinite; }
+  .fz-m2 { animation: fz-drift 2s ease-out .65s infinite; }
+  .fz-m3 { animation: fz-drift 2s ease-out 1.3s infinite; }
   .fz-frost path { transform-box: fill-box; transform-origin: center; animation: fz-twinkle 2s ease-in-out infinite; }
   .fz-frost path:nth-child(2) { animation-delay: .65s; }
   .fz-frost path:nth-child(3) { animation-delay: 1.3s; }
   .fz-cold { transform-box: view-box; animation: fz-wave 2s ease-in-out infinite; }
+  .fz-fan { transform-box: fill-box; transform-origin: center; animation: fz-spin 1s linear infinite; }
+  .fz-flake { transform-box: fill-box; transform-origin: center; animation: fz-fall 2s ease-in-out infinite; }
   .fz-led { animation: fz-blink 2s ease-in-out infinite; }
   .fz-cold-glow { animation: fz-glow 2s ease-in-out infinite; }
-  @keyframes fz-drift { 0%, 100% { opacity: 0; transform: translateX(0); } 45% { opacity: .9; transform: translateX(5px); } }
-  @keyframes fz-twinkle { 0%, 100% { opacity: .28; transform: scale(.55) rotate(0deg); } 50% { opacity: 1; transform: scale(1.08) rotate(45deg); } }
-  @keyframes fz-wave { 0%, 100% { opacity: .45; transform: translateX(-3px); } 50% { opacity: .95; transform: translateX(3px); } }
-  @keyframes fz-glow { 0%, 100% { opacity: .72; } 50% { opacity: 1; } }
+  @keyframes fz-drift { 0% { opacity: 0; transform: translate(0, -1px); } 35% { opacity: .95; } 100% { opacity: 0; transform: translate(10px, 3px); } }
+  @keyframes fz-twinkle { 0%, 100% { opacity: .28; transform: scale(.45) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }
+  @keyframes fz-wave { 0%, 100% { opacity: .45; transform: translateX(-5px); } 50% { opacity: .98; transform: translateX(5px); } }
+  @keyframes fz-spin { to { transform: rotate(360deg); } }
+  @keyframes fz-fall { 0%, 100% { opacity: .4; transform: translateY(-2px) rotate(0deg); } 50% { opacity: 1; transform: translateY(4px) rotate(35deg); } }
+  @keyframes fz-glow { 0%, 100% { opacity: .68; } 50% { opacity: 1; } }
   @keyframes fz-blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
   .body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; }

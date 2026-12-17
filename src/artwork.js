@@ -24,7 +24,7 @@ const crystalGlyph = (cx, cy, size, tint) => {
   const xR = (cx + dx).toFixed(1);
   const spanX = (dx * 2).toFixed(1);
   const spanY = (dy * 2).toFixed(1);
-  return `<path d="M${cx} ${cy - s} v${s * 2} M${xL} ${yU} l${spanX} ${spanY} M${xR} ${yU} l-${spanX} ${spanY}" stroke="${tint}" stroke-width="1.35" stroke-linecap="round" opacity="0.72"/>`;
+  return `<g class="fz-flake"><path d="M${cx} ${cy - s} v${s * 2} M${xL} ${yU} l${spanX} ${spanY} M${xR} ${yU} l-${spanX} ${spanY}" stroke="${tint}" stroke-width="1.35" stroke-linecap="round" opacity="0.78"/></g>`;
 };
 
 const renderDrawer = (y, h, packs) => {
@@ -161,6 +161,10 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
   const openDoor = `
     <rect x="42.5" y="16.5" width="49" height="50.5" rx="2.5" fill="url(#fz-cold-in)" stroke="var(--fz-stroke)" stroke-width="0.8" class="${animate ? "fz-cold-glow" : ""}"/>
     <rect x="49" y="17.2" width="36" height="1.8" rx="0.9" fill="#ffffff" opacity="0.92"/>
+    <g class="${animate ? "fz-fan" : ""}" fill="${tint}" opacity="0.75">
+      <ellipse cx="67" cy="18" rx="2.6" ry="0.7"/>
+      <ellipse cx="67" cy="18" rx="0.7" ry="2.6"/>
+    </g>
     ${renderDrawer(20.5, 14, [
       [48, 13, 7.5, "#bae6fd"],
       [64, 16, 8, "#fef3c7"],
