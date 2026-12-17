@@ -37,6 +37,13 @@ export const STYLE = `
   .ink { color: color-mix(in srgb, var(--c) 68%, var(--primary-text-color)); }
 
   .hdr { position: relative; height: 90px; overflow: hidden; background: linear-gradient(180deg, var(--fz-wall) 0%, var(--fz-wall-b) 100%); }
+  .hdr::before {
+    content: ""; position: absolute; inset: 0 0 8px 38%; pointer-events: none;
+    background: repeating-linear-gradient(90deg, transparent 0 18px, color-mix(in srgb, var(--fz-stroke) 8%, transparent) 18px 19px),
+                repeating-linear-gradient(180deg, transparent 0 18px, color-mix(in srgb, var(--fz-stroke) 8%, transparent) 18px 19px);
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+  }
   .hdr.night {
     --fz-wall: #18222c;
     --fz-wall-b: #111820;
@@ -47,13 +54,17 @@ export const STYLE = `
     --fz-stroke: #64748b;
     --fz-halo: rgba(0,0,0,.65);
   }
-  .hdr .ground { position: absolute; left: 0; right: 0; bottom: 0; height: 7px; background: var(--fz-floor); }
-  .hdr .scene { position: absolute; right: 10px; bottom: 7px; }
+  .hdr .ground {
+    position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
+    background: repeating-linear-gradient(90deg, var(--fz-floor) 0 20px, color-mix(in srgb, var(--fz-stroke) 22%, var(--fz-floor)) 20px 21px);
+    box-shadow: inset 0 1.5px 0 rgba(255,255,255,.32);
+  }
+  .hdr .scene { position: absolute; right: 8px; bottom: 8px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.2)); }
   .hdr .scene.clickable { cursor: pointer; }
   .hdr .art-svg { display: block; }
-  .hdr .head { position: absolute; left: 14px; top: 10px; right: 132px; display: flex; align-items: flex-start; gap: 12px; min-width: 0; pointer-events: none; }
-  .hdr.has-btn .scene { right: 50px; }
-  .hdr.has-btn .head { right: 172px; }
+  .hdr .head { position: absolute; left: 14px; top: 10px; right: 144px; display: flex; align-items: flex-start; gap: 12px; min-width: 0; pointer-events: none; }
+  .hdr.has-btn .scene { right: 48px; }
+  .hdr.has-btn .head { right: 184px; }
   .hdr .head > .badge-icon { margin-top: 4px; pointer-events: auto; }
   .hdr .titles { flex: 1 1 auto; padding-top: 4px; }
   @container fz-card (max-width: 280px) { .hdr .scene { opacity: .35; right: -16px; } .hdr .head { right: 14px; } }
