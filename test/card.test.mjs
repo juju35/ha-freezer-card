@@ -206,6 +206,21 @@ test("supports refrigerators (fridge) with positive temperatures, defaults, artw
   card.setConfig({ freezer_type: "fridge", temperature: "sensor.fridge_temp" });
   card.hass = hassOk;
   assert.match(card.shadowRoot.innerHTML, /M7,2H17/);
+  assert.match(card.shadowRoot.innerHTML, /fz-gleam/);
+
+  const coolingModel = computeFreezerModel(
+    hassOf({ "sensor.fridge_temp": st(4.0), "sensor.fridge_power": st(38) }),
+    { freezer_type: "fridge", temperature: "sensor.fridge_temp", power: "sensor.fridge_power" },
+    null,
+    NOW,
+  );
+  assert.match(freezerArtSvg(coolingModel), /fz-hum/);
+  assert.match(freezerArtSvg(critModel), /fz-alert-ring/);
+  assert.match(freezerArtSvg(critModel), /fz-cascade/);
+  assert.doesNotMatch(freezerArtSvg(critModel, { animate: false }), /class="[^"]*\b(?:fz-cascade|fz-hum|fz-alert-ring|fz-mist)\b/);
+
+  card.setConfig({ freezer_type: "fridge", temperature: "sensor.fridge_temp", animations: false });
+  assert.match(card.shadowRoot.innerHTML, /no-anim/);
 
   const ed = new FreezerCardEditor();
   ed.setConfig({ name: "Kitchen fridge", freezer_type: "fridge", target_temp: 4, warning_temp: 6.5 });

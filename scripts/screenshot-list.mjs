@@ -1,5 +1,5 @@
 // README screenshots (PNG) and animations (GIF) rendered by scripts/screenshots.mjs into screenshots/.
-import { baseConfig, critConfig, fridgeConfig, openConfig } from "./mock-states.mjs";
+import { baseConfig, critConfig, fridgeConfig, fridgeOpenConfig, openConfig } from "./mock-states.mjs";
 
 const pair = (base, other = "dark") => [
   { ...base, theme: other === "dark" ? "light" : "dark" },
@@ -18,4 +18,5 @@ export const shots = [
 
 export const gifs = [
   ...pair({ file: "door-open", type: "freezer-card", width: 460, config: openConfig, scene: true }),
+  ...pair({ file: "fridge-open", type: "freezer-card", width: 460, config: fridgeOpenConfig, scene: true }),
 ];

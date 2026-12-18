@@ -342,8 +342,9 @@ export class FreezerBase extends HTMLElement {
   }
 
   _renderFullCard(model, locale, { closeBtn = false } = {}) {
+    const noAnim = this._config?.animations === false ? " no-anim" : "";
     return `
-      <ha-card class="full ${model.status}">
+      <ha-card class="full ${model.status}${noAnim}">
         ${this._renderHeader(model, locale, closeBtn)}
         <div class="body">
           ${this._renderTiles(model, locale)}
@@ -407,10 +408,11 @@ export class FreezerMiniCard extends FreezerBase {
     if (model.openingsToday > 0) subParts.push(this._tr("openings_today", { n: model.openingsToday }));
 
     const showZoom = this._config?.zoom !== false;
+    const noAnim = this._config?.animations === false ? " no-anim" : "";
     const ringAttr = model.moreInfoEntity ? ` data-act="more-info" data-entity="${esc(model.moreInfoEntity)}" role="button" tabindex="0"` : "";
 
     const miniCard = `
-      <ha-card class="mini ${model.status}">
+      <ha-card class="mini ${model.status}${noAnim}">
         <div class="mini-row">
           <div class="ring-wrap${model.moreInfoEntity ? " clickable" : ""}"${ringAttr}>
             ${ringGaugeSvg(model.safetyPct)}

@@ -9,7 +9,8 @@ const sparklePath = (cx, cy, r = 2.6) => {
   return `<path d="M${cx} ${cy - r} L${(cx + Number(i)).toFixed(2)} ${(cy - Number(i)).toFixed(2)} L${cx + r} ${cy} L${(cx + Number(i)).toFixed(2)} ${(cy + Number(i)).toFixed(2)} L${cx} ${cy + r} L${(cx - Number(i)).toFixed(2)} ${(cy + Number(i)).toFixed(2)} L${cx - r} ${cy} L${(cx - Number(i)).toFixed(2)} ${(cy - Number(i)).toFixed(2)} Z"/>`;
 };
 
-const oledPanel = (x, y, w, h, tint, tempBadge, anim) => `
+const oledPanel = (x, y, w, h, tint, tempBadge, anim, alert = false) => `
+  ${alert && anim ? `<rect x="${x - 1}" y="${y - 1}" width="${w + 2}" height="${h + 2}" rx="3" fill="none" stroke="${tint}" stroke-width="1.2" class="fz-alert-ring"/>` : ""}
   <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2.4" fill="#1d2632" stroke="var(--fz-stroke)" stroke-width="0.65"/>
   <circle cx="${x + 4.8}" cy="${y + h / 2}" r="1.45" fill="${tint}" class="${anim ? "fz-led" : ""}"/>
   <text x="${x + w * 0.62}" y="${y + h * 0.73}" text-anchor="middle" font-size="7.3" font-weight="700" fill="${tint}">${tempBadge}</text>
@@ -39,13 +40,13 @@ const renderDrawer = (y, h, packs) => {
   `;
 };
 
-const kitchenBackdrop = () => `
+const kitchenBackdrop = (animate = true) => `
   <!-- Kitchen wall cupboards & window with sun/moon orb behind the appliance -->
   <g opacity="0.88">
     <rect x="1" y="2" width="16" height="16" rx="1.5" fill="var(--fz-cab)" stroke="var(--fz-cab-b)" stroke-width="0.7"/>
     <rect x="19" y="2" width="16" height="16" rx="1.5" fill="var(--fz-cab)" stroke="var(--fz-cab-b)" stroke-width="0.7"/>
     <rect x="97" y="3" width="27" height="20" rx="1.6" fill="var(--fz-win)" stroke="#ffffff" stroke-width="1.2" opacity="0.92"/>
-    <circle cx="115" cy="9.5" r="2.5" fill="var(--fz-sky-orb)"/>
+    <circle cx="115" cy="9.5" r="2.5" fill="var(--fz-sky-orb)" class="${animate ? "fz-orb" : ""}"/>
     <line x1="110.5" y1="3" x2="110.5" y2="23" stroke="#ffffff" stroke-width="1" opacity="0.75"/>
   </g>
 `;
@@ -53,8 +54,10 @@ const kitchenBackdrop = () => `
 export const freezerArtSvg = (model, { width = 128, height = 74, animate = true } = {}) => {
   const isCrit = model.status === "crit";
   const isWarn = model.status === "warn";
+  const isAlert = isWarn || isCrit;
   const doorOpen = !!(model.doorOpenNow || model.status === "open");
-  const mist = animate && (doorOpen || isWarn || isCrit);
+  const cooling = animate && model.powerW !== null && model.powerW > 10;
+  const mist = animate && (doorOpen || isAlert);
   const tint = isCrit ? "var(--fz-crit)" : isWarn ? "var(--fz-warn)" : "var(--fz-frost)";
   const tempBadge = model.tempC !== null ? `${Math.round(model.tempC)}°` : "—";
 
@@ -70,6 +73,8 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
          <path d="M 99 24 Q 110 20 115 28" fill="none" stroke="url(#fz-mist-g)" stroke-width="1.9" stroke-linecap="round" class="fz-m1"/>
          <path d="M 102 38 Q 114 34 119 42" fill="none" stroke="url(#fz-mist-g)" stroke-width="1.9" stroke-linecap="round" class="fz-m2"/>
          <path d="M 99 52 Q 110 49 115 56" fill="none" stroke="url(#fz-mist-g)" stroke-width="1.5" stroke-linecap="round" class="fz-m3"/>
+         <circle cx="105" cy="31" r="1.4" fill="${tint}" class="fz-puff fz-m1"/>
+         <circle cx="107" cy="46" r="1.2" fill="${tint}" class="fz-puff fz-m2"/>
        </g>`
     : "";
 
@@ -123,36 +128,46 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
 
     return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
       ${defs}
-      ${kitchenBackdrop()}
+      ${kitchenBackdrop(animate)}
       <ellipse cx="59.5" cy="73.2" rx="39" ry="1.8" fill="#000000" opacity="0.16"/>
       ${coldUnderflow}
-      ${chestOpenInterior}
-      <rect x="24" y="29" width="71" height="40" rx="4.2" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
-      <path d="M 30 33 h 24" stroke="#ffffff" stroke-width="2.6" stroke-opacity="0.45" stroke-linecap="round"/>
-      <path d="M 70 58.5 H 88 M 70 61 H 88 M 70 63.5 H 88" stroke="var(--fz-stroke)" stroke-width="1.05" stroke-linecap="round" opacity="0.45"/>
-      <rect x="29" y="69" width="7.5" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
-      <rect x="82.5" y="69" width="7.5" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
-      ${oledPanel(31, 39.5, 30, 13.5, tint, tempBadge, animate)}
-      ${crystalGlyph(77, 46, 5, tint)}
-      ${frostSparkles([
-        [86, 38, 2.2],
-        [66, 52, 2],
-        [85, 53, 1.8],
-      ])}
+      <g class="${cooling ? "fz-hum" : ""}">
+        ${chestOpenInterior}
+        <rect x="24" y="29" width="71" height="40" rx="4.2" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
+        <path d="M 30 33 h 24" stroke="#ffffff" stroke-width="2.6" stroke-opacity="0.45" stroke-linecap="round" class="${animate ? "fz-gleam" : ""}"/>
+        <path d="M 70 58.5 H 88 M 70 61 H 88 M 70 63.5 H 88" stroke="var(--fz-stroke)" stroke-width="1.05" stroke-linecap="round" opacity="0.45"/>
+        <rect x="29" y="69" width="7.5" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
+        <rect x="82.5" y="69" width="7.5" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
+        ${oledPanel(31, 39.5, 30, 13.5, tint, tempBadge, animate, isAlert)}
+        ${crystalGlyph(77, 46, 5, tint)}
+        ${frostSparkles([
+          [86, 38, 2.2],
+          [66, 52, 2],
+          [85, 53, 1.8],
+        ])}
+      </g>
       ${mistSvg}
     </svg>`;
   }
 
   const openInteriorShell = `
     <rect x="42.5" y="16.5" width="49" height="50.5" rx="2.5" fill="url(#fz-cold-in)" stroke="var(--fz-stroke)" stroke-width="0.8" class="${animate ? "fz-cold-glow" : ""}"/>
-    <rect x="49" y="17.2" width="36" height="1.8" rx="0.9" fill="#ffffff" opacity="0.92"/>
+    <rect x="49" y="17.2" width="36" height="1.8" rx="0.9" fill="#ffffff" opacity="0.92" class="${animate ? "fz-light-bar" : ""}"/>
     <g class="${animate ? "fz-fan" : ""}" fill="${tint}" opacity="0.75">
       <ellipse cx="67" cy="18" rx="2.6" ry="0.7"/>
       <ellipse cx="67" cy="18" rx="0.7" ry="2.6"/>
     </g>
   `;
 
+  const coldCascade = animate
+    ? `<g class="fz-cascade" fill="none" stroke="${tint}" stroke-width="1.1" stroke-linecap="round" opacity="0.5">
+         <path d="M51 22 q2 5 0 10 t0 10" stroke-dasharray="4 3"/>
+         <path d="M83 24 q-2 5 0 10 t0 10" stroke-dasharray="4 3"/>
+       </g>`
+    : "";
+
   const openDoorWing = (sparkles) => `
+    ${coldCascade}
     <polygon points="40.5,16 20.5,19 20.5,65 40.5,69" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
     <line x1="39" y1="16.8" x2="39" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
     <path d="M23.5 28 L37 26 V29.5 L23.5 31.5 Z M23.5 47 L37 45.5 V49 L23.5 50.5 Z" fill="#e0f2fe" opacity="0.82" stroke="var(--fz-stroke)" stroke-width="0.55"/>
@@ -172,7 +187,7 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
         <!-- Two-compartment split & twin handles inspired by ha-smart-appliance-card -->
         <line x1="41" y1="47.5" x2="93" y2="47.5" stroke="var(--fz-stroke)" stroke-width="1.1"/>
         <line x1="41.5" y1="48.6" x2="92.5" y2="48.6" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.7"/>
-        <path d="M 52 19 v 25 M 52 51 v 15" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
+        <path d="M 52 19 v 25 M 52 51 v 15" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round" class="${animate ? "fz-gleam" : ""}"/>
         <rect x="44.5" y="20" width="2.8" height="23" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
         <rect x="44.5" y="51.5" width="2.8" height="13.5" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
         ${frostSparkles([
@@ -184,7 +199,7 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
       : `
         <rect x="40.5" y="16" width="53" height="53" rx="4.5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
         <!-- Signature vertical frosted glass gleam from ha-smart-appliance-card -->
-        <path d="M 52 19 v 46" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
+        <path d="M 52 19 v 46" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round" class="${animate ? "fz-gleam" : ""}"/>
         <!-- Brushed stainless vertical pull handle -->
         <rect x="44.5" y="21" width="2.8" height="35" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
         ${crystalGlyph(69, 34, 5.2, tint)}
@@ -252,17 +267,19 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
 
   return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
     ${defs}
-    ${kitchenBackdrop()}
+    ${kitchenBackdrop(animate)}
     <ellipse cx="67" cy="73.2" rx="28" ry="1.8" fill="#000000" opacity="0.15"/>
     ${coldUnderflow}
-    <!-- Appliance shell & leveling feet flush on tiled strip -->
-    <rect x="40.5" y="5" width="53" height="64" rx="5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
-    <rect x="45.5" y="69" width="7" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
-    <rect x="81.5" y="69" width="7" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
-    <!-- Permanent upper control fascia so temperature readout stays mounted even when door opens -->
-    <rect x="40.5" y="5" width="53" height="11" rx="4" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.1"/>
-    ${oledPanel(53.5, 6.8, 27, 7.6, tint, tempBadge, animate)}
-    ${doorOpen ? openDoor : closedDoor}
+    <g class="${cooling ? "fz-hum" : ""}">
+      <!-- Appliance shell & leveling feet flush on tiled strip -->
+      <rect x="40.5" y="5" width="53" height="64" rx="5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
+      <rect x="45.5" y="69" width="7" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
+      <rect x="81.5" y="69" width="7" height="4.8" rx="1.1" fill="var(--fz-stroke)"/>
+      <!-- Permanent upper control fascia so temperature readout stays mounted even when door opens -->
+      <rect x="40.5" y="5" width="53" height="11" rx="4" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.1"/>
+      ${oledPanel(53.5, 6.8, 27, 7.6, tint, tempBadge, animate, isAlert)}
+      ${doorOpen ? openDoor : closedDoor}
+    </g>
     ${mistSvg}
   </svg>`;
 };

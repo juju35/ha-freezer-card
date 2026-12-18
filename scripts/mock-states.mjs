@@ -47,6 +47,14 @@ export const fridgeConfig = {
   power: "sensor.fridge_power",
 };
 
+export const fridgeOpenConfig = {
+  name: "Fridge",
+  freezer_type: "fridge",
+  temperature: "sensor.fridge_temp",
+  door: "binary_sensor.freezer_door_open",
+  power: "sensor.fridge_power",
+};
+
 export const history = () => {
   const DAY = 86400000;
   const MIN = 60000;
