@@ -10,7 +10,7 @@
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/julienstep9)
 <!-- ha-marketplace:exclude-end -->
 
-<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/images/icon.svg" alt="Freezer Card" width="120"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/images/icon.svg" alt="Freezer & Fridge Card" width="120"></p>
 
 Illustrated Lovelace cards for Home Assistant **freezers and refrigerators**: monitor temperature, track daily and 30-day door openings, measure the duration and peak temperature of warm excursions, and inspect a 30-day incident timeline.
 
@@ -65,7 +65,7 @@ Or manually:
 
 1. Open **Settings → Marketplace → Add from link** (top right; this needs a GitHub account connected)
 2. Add `https://github.com/juju35/ha-freezer-card` — Type: **Dashboard**
-3. Open **Freezer Card** and click **Install**
+3. Open **Freezer & Fridge Card** and click **Install**
 4. Clear your browser cache and refresh
 
 The Marketplace registers `/local/community/ha-freezer-card/freezer-card.js` for you.

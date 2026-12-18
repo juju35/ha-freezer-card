@@ -1,7 +1,7 @@
 {
   "name": "ha-freezer-card",
-  "version": "1.1.0",
-  "description": "Illustrated Lovelace cards for Home Assistant freezers: temperature monitoring, door-opening tracking, temperature excursion durations and 30-day incident history.",
+  "version": "1.1.1",
+  "description": "Illustrated Lovelace cards for Home Assistant freezers and refrigerators: temperature monitoring, door-opening tracking, temperature excursion durations and 30-day incident history.",
   "private": true,
   "type": "module",
   "scripts": {
