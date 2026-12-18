@@ -213,7 +213,7 @@ export class FreezerBase extends HTMLElement {
 
   _badgeIconHtml(model) {
     if (model.customIcon) return `<ha-icon icon="${esc(model.customIcon)}"></ha-icon>`;
-    return svgIcon(ICONS.freezer);
+    return svgIcon(model.freezerType === "fridge" ? ICONS.fridge : ICONS.freezer);
   }
 
   _renderHeader(model, locale, closeBtn = false) {
@@ -375,8 +375,8 @@ export class FreezerCard extends FreezerBase {
 
   static getStubConfig(hass) {
     const ids = Object.keys(hass?.states || {});
-    const temp = ids.find((id) => /(freezer|congel|cong).*temp/.test(id)) || ids.find((id) => /^sensor\..*temp/.test(id));
-    const door = ids.find((id) => /^binary_sensor\..*(freezer|congel).*(door|porte)/.test(id));
+    const temp = ids.find((id) => /(freezer|congel|cong|fridge|refrig|frigo).*temp/.test(id)) || ids.find((id) => /^sensor\..*temp/.test(id));
+    const door = ids.find((id) => /^binary_sensor\..*(freezer|congel|fridge|refrig|frigo).*(door|porte)/.test(id));
     return {
       name: "Freezer",
       ...(temp ? { temperature: temp } : {}),

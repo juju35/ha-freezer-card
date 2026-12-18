@@ -12,7 +12,7 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/images/icon.svg" alt="Freezer Card" width="120"></p>
 
-Illustrated Lovelace cards for Home Assistant **freezers**: monitor freezer temperature, track daily and 30-day door openings, measure the duration and peak temperature of warm excursions, and inspect a 30-day incident timeline.
+Illustrated Lovelace cards for Home Assistant **freezers and refrigerators**: monitor temperature, track daily and 30-day door openings, measure the duration and peak temperature of warm excursions, and inspect a 30-day incident timeline.
 
 The cards work **autonomously** from Home Assistant history — give them a `temperature` sensor (and optionally a `door` contact sensor and smart-plug `power`), and they extract every excursion above `warning_temp`, measure incident durations, count door openings and build the 30-day incident strip automatically.
 
@@ -20,7 +20,7 @@ The cards work **autonomously** from Home Assistant history — give them a `tem
 
 | Card | Type | What it shows |
 |---|---|---|
-| [Freezer](#freezer) | `custom:freezer-card` | Illustrated upright or chest freezer header, temperature, door openings, excursion count & longest duration, peak temp, 30-day strip and recent incidents. |
+| [Freezer](#freezer) | `custom:freezer-card` | Illustrated upright freezer, chest freezer or fridge header, temperature, door openings, excursion count & longest duration, peak temp, 30-day strip and recent incidents. |
 | [Freezer mini](#freezer-mini) | `custom:freezer-mini-card` | Two lines with a circular thermal safety ring, temperature readout, excursion count, daily openings and zoom to the full card. |
 
 | Freezer Card | Freezer Mini Card |
@@ -30,7 +30,7 @@ The cards work **autonomously** from Home Assistant history — give them a `tem
 ## Features
 
 - Two cards: **Freezer** (`custom:freezer-card`) and **Freezer mini** (`custom:freezer-mini-card`), the mini card opening the full card in place
-- **Illustrated 90 px header**: upright or chest freezer (`freezer_type: upright | chest`) with digital temperature display, frost mark, ajar/tilted door and animated cold mist wisps while the door is open; follows Home Assistant's light and dark themes (`illustration_theme` forces day or night), and tapping the scene opens Home Assistant's `more-info` dialog
+- **Illustrated 90 px header**: upright freezer, chest freezer or refrigerator (`freezer_type: upright | chest | fridge`) with digital temperature display, frost sparkles, ajar/tilted door and animated cold mist wisps while the door is open; follows Home Assistant's light and dark themes (`illustration_theme` forces day or night), and tapping the scene opens Home Assistant's `more-info` dialog
 - **Door-opening tracking**: counts openings today and over 30 days, shows live open duration, and raises a **Door left open** warning after `door_alert_sec` (`120 s` by default)
 - **Temperature excursion analytics**: scans 30 days of temperature history for episodes above `warning_temp` (`-15 °C`) and `critical_temp` (`-10 °C`), reporting total excursion time, longest duration and peak temperature
 - **30-day incident strip & log**: dot-matrix timeline coloring warning and critical excursion days plus a recent incident list (date, duration, peak °C)
@@ -105,18 +105,27 @@ critical_temp: -10
 door_alert_sec: 120
 ```
 
+```yaml
+# Fridge example (positive temperature defaults: target 4 °C, warning 7 °C, critical 10 °C)
+type: custom:freezer-card
+name: Kitchen fridge
+freezer_type: fridge
+temperature: sensor.fridge_temp
+door: binary_sensor.fridge_door
+```
+
 ### Freezer
 
 | Option | Default | Description |
 |---|---|---|
-| `name` | `"Freezer"` | Both: card title |
-| `temperature` | — | Both: freezer temperature `sensor` (°C) |
+| `name` | `"Freezer"` / `"Fridge"` | Both: card title |
+| `temperature` | — | Both: temperature `sensor` (°C) |
 | `door` | — | Both: optional door `binary_sensor` (`on` = open) |
 | `power` | — | Both: optional smart-plug power `sensor` (W) |
-| `freezer_type` | `upright` | Both: `upright` or `chest` illustration style |
-| `target_temp` | `-18` | Both: target setpoint (°C) |
-| `warning_temp` | `-15` | Both: excursion warning threshold (°C) |
-| `critical_temp` | `-10` | Both: critical food-safety threshold (°C) |
+| `freezer_type` | `upright` | Both: `upright`, `chest`, or `fridge` illustration style |
+| `target_temp` | `-18` (`4` for `fridge`) | Both: target setpoint (°C) |
+| `warning_temp` | `-15` (`7` for `fridge`) | Both: excursion warning threshold (°C) |
+| `critical_temp` | `-10` (`10` for `fridge`) | Both: critical food-safety threshold (°C) |
 | `door_alert_sec` | `120` | Both: seconds before an open door triggers a warning |
 | `icon` | Snowflake | Both: custom MDI icon (e.g. `mdi:fridge-industrial`) |
 | `show_history` | `true` | Both: show the 30-day incident dot-strip timeline |
@@ -148,6 +157,7 @@ door_alert_sec: 120
 | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card.png" alt="freezer card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-dark.png" alt="freezer card, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-open.png" alt="freezer card door open" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-open-dark.png" alt="freezer card door open, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-crit.png" alt="freezer card critical" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-crit-dark.png" alt="freezer card critical, dark" width="400"> |
+| <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-fridge.png" alt="fridge card" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-fridge-dark.png" alt="fridge card, dark" width="400"> |
 | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-narrow.png" alt="narrow card" width="240"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/card-narrow-dark.png" alt="narrow card, dark" width="240"> |
 
 ### Freezer mini

@@ -143,51 +143,112 @@ export const freezerArtSvg = (model, { width = 128, height = 74, animate = true 
     </svg>`;
   }
 
-  const closedDoor = `
-    <rect x="40.5" y="16" width="53" height="53" rx="4.5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
-    <!-- Signature vertical frosted glass gleam from ha-smart-appliance-card -->
-    <path d="M 52 19 v 46" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
-    <!-- Brushed stainless vertical pull handle -->
-    <rect x="44.5" y="21" width="2.8" height="35" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
-    ${crystalGlyph(69, 34, 5.2, tint)}
-    ${frostSparkles([
-      [78, 43, 2.4],
-      [63, 52, 2.7],
-      [76, 61, 2.1],
-    ])}
-    <line x1="47" y1="66.2" x2="87" y2="66.2" stroke="var(--fz-stroke)" stroke-width="1.1" stroke-dasharray="2.4 1.4" opacity="0.32"/>
-  `;
-
-  const openDoor = `
+  const openInteriorShell = `
     <rect x="42.5" y="16.5" width="49" height="50.5" rx="2.5" fill="url(#fz-cold-in)" stroke="var(--fz-stroke)" stroke-width="0.8" class="${animate ? "fz-cold-glow" : ""}"/>
     <rect x="49" y="17.2" width="36" height="1.8" rx="0.9" fill="#ffffff" opacity="0.92"/>
     <g class="${animate ? "fz-fan" : ""}" fill="${tint}" opacity="0.75">
       <ellipse cx="67" cy="18" rx="2.6" ry="0.7"/>
       <ellipse cx="67" cy="18" rx="0.7" ry="2.6"/>
     </g>
-    ${renderDrawer(20.5, 14, [
-      [48, 13, 7.5, "#bae6fd"],
-      [64, 16, 8, "#fef3c7"],
-      [82, 5, 6.5, "#fbcfe8"],
-    ])}
-    ${renderDrawer(36, 14.5, [
-      [49, 17, 8, "#fed7aa"],
-      [69, 15, 8.5, "#bbf7d0"],
-    ])}
-    ${renderDrawer(52, 13.8, [
-      [48, 20, 7.8, "#93c5fd"],
-      [71, 14, 7, "#e9d5ff"],
-    ])}
+  `;
+
+  const openDoorWing = (sparkles) => `
     <polygon points="40.5,16 20.5,19 20.5,65 40.5,69" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15" stroke-linejoin="round"/>
     <line x1="39" y1="16.8" x2="39" y2="68" stroke="#94a3b8" stroke-width="1.3"/>
     <path d="M23.5 28 L37 26 V29.5 L23.5 31.5 Z M23.5 47 L37 45.5 V49 L23.5 50.5 Z" fill="#e0f2fe" opacity="0.82" stroke="var(--fz-stroke)" stroke-width="0.55"/>
     <rect x="18.7" y="29" width="2.2" height="18" rx="1" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
-    ${frostSparkles([
-      [84, 24, 2],
-      [79, 44, 2.2],
-      [83, 58, 1.8],
-    ])}
+    ${frostSparkles(sparkles)}
   `;
+
+  const renderShelf = (y, items) => `
+    ${items}
+    <rect x="44" y="${y}" width="46" height="1.6" rx="0.6" fill="#ffffff" opacity="0.86" stroke="var(--fz-stroke)" stroke-width="0.4"/>
+  `;
+
+  const closedDoor =
+    model.freezerType === "fridge"
+      ? `
+        <rect x="40.5" y="16" width="53" height="53" rx="4.5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
+        <!-- Two-compartment split & twin handles inspired by ha-smart-appliance-card -->
+        <line x1="41" y1="47.5" x2="93" y2="47.5" stroke="var(--fz-stroke)" stroke-width="1.1"/>
+        <line x1="41.5" y1="48.6" x2="92.5" y2="48.6" stroke="#ffffff" stroke-opacity="0.45" stroke-width="0.7"/>
+        <path d="M 52 19 v 25 M 52 51 v 15" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
+        <rect x="44.5" y="20" width="2.8" height="23" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+        <rect x="44.5" y="51.5" width="2.8" height="13.5" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+        ${frostSparkles([
+          [70, 27, 2.5],
+          [81, 36, 2],
+          [74, 58, 2.4],
+        ])}
+      `
+      : `
+        <rect x="40.5" y="16" width="53" height="53" rx="4.5" fill="url(#fz-steel)" stroke="var(--fz-stroke)" stroke-width="1.15"/>
+        <!-- Signature vertical frosted glass gleam from ha-smart-appliance-card -->
+        <path d="M 52 19 v 46" stroke="#ffffff" stroke-width="3.2" stroke-opacity="0.45" stroke-linecap="round"/>
+        <!-- Brushed stainless vertical pull handle -->
+        <rect x="44.5" y="21" width="2.8" height="35" rx="1.4" fill="url(#fz-handle-g)" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+        ${crystalGlyph(69, 34, 5.2, tint)}
+        ${frostSparkles([
+          [78, 43, 2.4],
+          [63, 52, 2.7],
+          [76, 61, 2.1],
+        ])}
+        <line x1="47" y1="66.2" x2="87" y2="66.2" stroke="var(--fz-stroke)" stroke-width="1.1" stroke-dasharray="2.4 1.4" opacity="0.32"/>
+      `;
+
+  const openDoor =
+    model.freezerType === "fridge"
+      ? `
+        ${openInteriorShell}
+        ${renderShelf(
+          30,
+          `<rect x="47.5" y="20.5" width="8.5" height="9.5" rx="1" fill="#f8fafc" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+           <rect x="49.5" y="19" width="4" height="1.6" rx="0.5" fill="#38bdf8"/>
+           <rect x="48" y="23.5" width="7.5" height="3" fill="#bae6fd"/>
+           <rect x="59.5" y="19.8" width="5.5" height="10.2" rx="1.8" fill="#6ee7b7" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+           <rect x="68.5" y="23.5" width="8" height="6.5" rx="1.2" fill="#fef3c7" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+           <rect x="79.5" y="24.5" width="8" height="5.5" rx="1" fill="#bfdbfe" stroke="var(--fz-stroke)" stroke-width="0.45"/>`,
+        )}
+        ${renderShelf(
+          44,
+          `<rect x="48" y="33.5" width="7" height="10.5" rx="1.2" fill="#fed7aa" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+           <rect x="58.5" y="36.5" width="8.5" height="7.5" rx="1.4" fill="#fbcfe8" stroke="var(--fz-stroke)" stroke-width="0.45"/>
+           <rect x="70.5" y="38" width="16" height="6" rx="2" fill="#e0e7ff" stroke="var(--fz-stroke)" stroke-width="0.45"/>`,
+        )}
+        <rect x="44.5" y="48" width="45" height="17.2" rx="1.8" fill="#dcfce7" opacity="0.62" stroke="var(--fz-stroke)" stroke-width="0.65"/>
+        <circle cx="53.5" cy="59.2" r="4.1" fill="#4ade80" opacity="0.9"/>
+        <circle cx="59.5" cy="58.5" r="3.5" fill="#22c55e" opacity="0.9"/>
+        <circle cx="70.5" cy="59.5" r="3.4" fill="#fb923c" opacity="0.9"/>
+        <circle cx="80" cy="59.8" r="3.1" fill="#f87171" opacity="0.9"/>
+        <rect x="45" y="48" width="44" height="1.8" rx="0.6" fill="#ffffff" opacity="0.65"/>
+        <rect x="59" y="51.2" width="16" height="2" rx="1" fill="var(--fz-handle)" opacity="0.85"/>
+        ${openDoorWing([
+          [84, 23, 2],
+          [80, 36, 2.2],
+          [84, 54, 1.8],
+        ])}
+      `
+      : `
+        ${openInteriorShell}
+        ${renderDrawer(20.5, 14, [
+          [48, 13, 7.5, "#bae6fd"],
+          [64, 16, 8, "#fef3c7"],
+          [82, 5, 6.5, "#fbcfe8"],
+        ])}
+        ${renderDrawer(36, 14.5, [
+          [49, 17, 8, "#fed7aa"],
+          [69, 15, 8.5, "#bbf7d0"],
+        ])}
+        ${renderDrawer(52, 13.8, [
+          [48, 20, 7.8, "#93c5fd"],
+          [71, 14, 7, "#e9d5ff"],
+        ])}
+        ${openDoorWing([
+          [84, 24, 2],
+          [79, 44, 2.2],
+          [83, 58, 1.8],
+        ])}
+      `;
 
   return `<svg class="art-svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true">
     ${defs}

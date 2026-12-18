@@ -8,7 +8,15 @@ export const HISTORY_DAYS = 30;
 export const DEFAULT_TARGET_TEMP = -18;
 export const DEFAULT_WARNING_TEMP = -15;
 export const DEFAULT_CRITICAL_TEMP = -10;
+export const DEFAULT_FRIDGE_TARGET_TEMP = 4;
+export const DEFAULT_FRIDGE_WARNING_TEMP = 7;
+export const DEFAULT_FRIDGE_CRITICAL_TEMP = 10;
 export const DEFAULT_DOOR_ALERT_SEC = 120;
+
+export const defaultTempsForType = (freezerType) =>
+  freezerType === "fridge"
+    ? { target: DEFAULT_FRIDGE_TARGET_TEMP, warning: DEFAULT_FRIDGE_WARNING_TEMP, critical: DEFAULT_FRIDGE_CRITICAL_TEMP }
+    : { target: DEFAULT_TARGET_TEMP, warning: DEFAULT_WARNING_TEMP, critical: DEFAULT_CRITICAL_TEMP };
 
 export const isEntityId = (v) => typeof v === "string" && /^[a-z0-9_]+\.[a-z0-9_]+$/.test(v.trim());
 
@@ -133,11 +141,12 @@ export const analyzeDoorOpenings = (rows, nowMs = Date.now()) => {
 export const computeFreezerModel = (hass, config = {}, rowsByEntity = null, nowMs = Date.now()) => {
   const c = config || {};
   const states = hass?.states || {};
-  const targetTemp = toNum(c.target_temp) ?? DEFAULT_TARGET_TEMP;
-  const warningTemp = toNum(c.warning_temp) ?? DEFAULT_WARNING_TEMP;
-  const criticalTemp = toNum(c.critical_temp) ?? DEFAULT_CRITICAL_TEMP;
+  const freezerType = c.freezer_type === "chest" ? "chest" : c.freezer_type === "fridge" ? "fridge" : "upright";
+  const defaults = defaultTempsForType(freezerType);
+  const targetTemp = toNum(c.target_temp) ?? defaults.target;
+  const warningTemp = toNum(c.warning_temp) ?? defaults.warning;
+  const criticalTemp = toNum(c.critical_temp) ?? defaults.critical;
   const doorAlertSec = toNum(c.door_alert_sec) ?? DEFAULT_DOOR_ALERT_SEC;
-  const freezerType = c.freezer_type === "chest" ? "chest" : "upright";
 
   const tempId = isEntityId(c.temperature) ? c.temperature.trim() : null;
   const doorId = isEntityId(c.door) ? c.door.trim() : null;
@@ -183,8 +192,11 @@ export const computeFreezerModel = (hass, config = {}, rowsByEntity = null, nowM
             ? t(hass, c, "st_ok")
             : t(hass, c, "st_no_data");
 
-  // Thermal safety margin gauge (0% at >= 0°C, 100% at <= targetTemp)
-  const safetyPct = tempC !== null ? clamp(Math.round(((0 - tempC) / Math.abs(targetTemp)) * 100), 0, 100) : null;
+  // Thermal safety margin gauge (100% at <= targetTemp, 0% at warm ceiling >= 0 °C for freezers or ambient for fridges)
+  const warmCeiling =
+    targetTemp < 0 ? Math.max(0, criticalTemp) : Math.max(criticalTemp + Math.max(4, criticalTemp - targetTemp), targetTemp + 12);
+  const safetySpan = Math.max(1, warmCeiling - targetTemp);
+  const safetyPct = tempC !== null ? clamp(Math.round(((warmCeiling - tempC) / safetySpan) * 100), 0, 100) : null;
 
   const todayUtc = Date.UTC(new Date(nowMs).getUTCFullYear(), new Date(nowMs).getUTCMonth(), new Date(nowMs).getUTCDate());
   const timeline30d = [];
@@ -199,7 +211,7 @@ export const computeFreezerModel = (hass, config = {}, rowsByEntity = null, nowM
   }
 
   return {
-    title: c.name || t(hass, c, "default_title"),
+    title: c.name || t(hass, c, freezerType === "fridge" ? "type_fridge" : "default_title"),
     customIcon: c.icon || "",
     freezerType,
     targetTemp,

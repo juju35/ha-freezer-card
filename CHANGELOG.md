@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.1.0 - 2026-12-18
+
+### Features
+
+- Add `fridge` (`freezer_type: fridge`) support for normal refrigerators with positive temperature defaults (`target_temp: 4`, `warning_temp: 7`, `critical_temp: 10`), `mdi:fridge` badge icon, and generalized mini-card thermal safety ring calculation.
+- Add refrigerator SVG illustration inspired by `ha-smart-appliance-card` (two-compartment split door, twin brushed steel handles, frost sparkles, and open-door shelves with fresh produce crisper drawer).
+- Widen visual editor temperature limits (`target_temp` up to `15 °C`, `warning_temp` up to `20 °C`, `critical_temp` up to `25 °C`) and auto-switch default thresholds when toggling between freezer and fridge styles.
+
 ## 1.0.1 - 2026-12-17
 
 ### Fixes
