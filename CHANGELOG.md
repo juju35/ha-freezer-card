@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.1 - 2026-12-18
+
+### Fixes
+
+- Update displayed card name and descriptions (`Freezer & Fridge Card`, `Freezer & Fridge Mini Card`) in `window.customCards`, `hacs.json`, `package.json`, and `README.md` while keeping existing custom element tags and bundle filename for backwards compatibility.
+
 ## 1.1.0 - 2026-12-18
 
 ### Features

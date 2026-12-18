@@ -19,13 +19,13 @@ window.customCards = window.customCards || [];
 for (const card of [
   {
     type: "freezer-card",
-    name: "Freezer Card",
-    description: "Illustrated freezer card tracking temperature, door openings, excursion durations and 30-day incident history.",
+    name: "Freezer & Fridge Card",
+    description: "Illustrated freezer and fridge card tracking temperature, door openings, excursion durations and 30-day incident history.",
   },
   {
     type: "freezer-mini-card",
-    name: "Freezer Mini Card",
-    description: "Compact freezer temperature ring, incident count and zoom to the full card.",
+    name: "Freezer & Fridge Mini Card",
+    description: "Compact freezer and fridge temperature ring, incident count and zoom to the full card.",
   },
 ]) {
   if (!window.customCards.some((c) => c.type === card.type)) {
