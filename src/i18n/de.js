@@ -30,6 +30,7 @@ export default {
   expand: "Vollansicht zeigen",
   type_upright: "Gefrierschrank",
   type_chest: "Gefriertruhe",
+  type_fridge: "Kühlschrank",
   ed_name: "Name",
   ed_device_id: "Gerät / Sensor (Auto)",
   ed_device_id_helper: "Gerät wählen zum automatischen Ausfüllen.",

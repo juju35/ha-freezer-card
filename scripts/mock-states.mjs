@@ -14,6 +14,9 @@ export const states = {
   "sensor.freezer_temp_warn": st(-13.8, { unit_of_measurement: "°C", device_class: "temperature" }),
   "binary_sensor.freezer_door_open": st("on", { device_class: "door" }, 45000),
   "sensor.freezer_temp_crit": st(-8.2, { unit_of_measurement: "°C", device_class: "temperature" }),
+  "sensor.fridge_temp": st(4.2, { unit_of_measurement: "°C", device_class: "temperature" }),
+  "binary_sensor.fridge_door": st("off", { device_class: "door" }),
+  "sensor.fridge_power": st(32, { unit_of_measurement: "W", device_class: "power" }),
 };
 
 export const baseConfig = {
@@ -34,6 +37,22 @@ export const critConfig = {
   name: "Freezer",
   temperature: "sensor.freezer_temp_crit",
   door: "binary_sensor.freezer_door_open",
+};
+
+export const fridgeConfig = {
+  name: "Fridge",
+  freezer_type: "fridge",
+  temperature: "sensor.fridge_temp",
+  door: "binary_sensor.fridge_door",
+  power: "sensor.fridge_power",
+};
+
+export const fridgeOpenConfig = {
+  name: "Fridge",
+  freezer_type: "fridge",
+  temperature: "sensor.fridge_temp",
+  door: "binary_sensor.freezer_door_open",
+  power: "sensor.fridge_power",
 };
 
 export const history = () => {
@@ -63,6 +82,19 @@ export const history = () => {
     ],
     "binary_sensor.freezer_door_open": [
       { s: "on", lu: Math.floor((NOW - 45000) / 1000) },
+    ],
+    "sensor.fridge_temp": [
+      { s: "4.0", lu: Math.floor((NOW - 16 * DAY) / 1000) },
+      { s: "8.4", lu: Math.floor((NOW - 6 * DAY) / 1000) },
+      { s: "4.1", lu: Math.floor((NOW - 6 * DAY + 20 * MIN) / 1000) },
+    ],
+    "binary_sensor.fridge_door": [
+      { s: "on", lu: Math.floor((NOW - 4 * 3600000) / 1000) },
+      { s: "off", lu: Math.floor((NOW - 4 * 3600000 + 20000) / 1000) },
+      { s: "on", lu: Math.floor((NOW - 2 * 3600000) / 1000) },
+      { s: "off", lu: Math.floor((NOW - 2 * 3600000 + 15000) / 1000) },
+      { s: "on", lu: Math.floor((NOW - 1800000) / 1000) },
+      { s: "off", lu: Math.floor((NOW - 1800000 + 12000) / 1000) },
     ],
   };
 };

@@ -213,7 +213,7 @@ export class FreezerBase extends HTMLElement {
 
   _badgeIconHtml(model) {
     if (model.customIcon) return `<ha-icon icon="${esc(model.customIcon)}"></ha-icon>`;
-    return svgIcon(ICONS.freezer);
+    return svgIcon(model.freezerType === "fridge" ? ICONS.fridge : ICONS.freezer);
   }
 
   _renderHeader(model, locale, closeBtn = false) {
@@ -342,8 +342,9 @@ export class FreezerBase extends HTMLElement {
   }
 
   _renderFullCard(model, locale, { closeBtn = false } = {}) {
+    const noAnim = this._config?.animations === false ? " no-anim" : "";
     return `
-      <ha-card class="full ${model.status}">
+      <ha-card class="full ${model.status}${noAnim}">
         ${this._renderHeader(model, locale, closeBtn)}
         <div class="body">
           ${this._renderTiles(model, locale)}
@@ -375,8 +376,8 @@ export class FreezerCard extends FreezerBase {
 
   static getStubConfig(hass) {
     const ids = Object.keys(hass?.states || {});
-    const temp = ids.find((id) => /(freezer|congel|cong).*temp/.test(id)) || ids.find((id) => /^sensor\..*temp/.test(id));
-    const door = ids.find((id) => /^binary_sensor\..*(freezer|congel).*(door|porte)/.test(id));
+    const temp = ids.find((id) => /(freezer|congel|cong|fridge|refrig|frigo).*temp/.test(id)) || ids.find((id) => /^sensor\..*temp/.test(id));
+    const door = ids.find((id) => /^binary_sensor\..*(freezer|congel|fridge|refrig|frigo).*(door|porte)/.test(id));
     return {
       name: "Freezer",
       ...(temp ? { temperature: temp } : {}),
@@ -407,10 +408,11 @@ export class FreezerMiniCard extends FreezerBase {
     if (model.openingsToday > 0) subParts.push(this._tr("openings_today", { n: model.openingsToday }));
 
     const showZoom = this._config?.zoom !== false;
+    const noAnim = this._config?.animations === false ? " no-anim" : "";
     const ringAttr = model.moreInfoEntity ? ` data-act="more-info" data-entity="${esc(model.moreInfoEntity)}" role="button" tabindex="0"` : "";
 
     const miniCard = `
-      <ha-card class="mini ${model.status}">
+      <ha-card class="mini ${model.status}${noAnim}">
         <div class="mini-row">
           <div class="ring-wrap${model.moreInfoEntity ? " clickable" : ""}"${ringAttr}>
             ${ringGaugeSvg(model.safetyPct)}
