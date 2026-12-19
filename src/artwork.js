@@ -294,3 +294,33 @@ export const ringGaugeSvg = (pct) => {
     <circle cx="20" cy="20" r="${r}" class="ring-val" stroke-dasharray="${dash.toFixed(1)} ${circ.toFixed(1)}"/>
   </svg>`;
 };
+
+// Full-width kitchen behind the title: a worktop run with base units, a shelf of jars and a
+// pendant lamp. A failing freezer (critical) leaves a meltwater puddle with falling drips.
+export const kitchenWallSvg = (model, { animate = true } = {}) => {
+  const melting = model.status === "crit";
+  const jars = [
+    [268, 8, "#f4c27a"],
+    [280, 10, "#a7d3a0"],
+    [294, 7, "#f2a7a0"],
+  ]
+    .map(([x, h, c]) => `<rect x="${x}" y="${64 - h}" width="8" height="${h}" rx="2" fill="${c}" opacity=".6"/><rect x="${x + 1}" y="${63 - h}" width="6" height="2" rx=".8" fill="var(--fz-cab-b)"/>`)
+    .join("");
+  const puddle = melting
+    ? `<ellipse cx="530" cy="80.6" rx="40" ry="2.2" fill="#38bdf8" opacity=".5"/>
+       <g fill="#7dd3fc">${[0, 1, 2]
+         .map((i) => `<circle class="${animate ? `fz-drip q${i}` : ""}" cx="${514 + i * 14}" cy="70" r="1.1"/>`)
+         .join("")}</g>`
+    : "";
+  return `<svg class="bg" viewBox="0 0 600 82" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
+    ${jars}
+    <g class="${animate ? "fz-steam" : ""}" fill="none" stroke="var(--fz-cab-b)" stroke-width="1.2" stroke-linecap="round"><path d="M392 48q-2-3 0-6M398 48q-2-3 0-6"/></g>
+    <path d="M384 64v-9q0-4 4-4h10q4 0 4 4v9Z" fill="var(--fz-cab-b)"/><path d="M402 55q5 0 5 4" fill="none" stroke="var(--fz-cab-b)" stroke-width="1.6"/>
+    <g fill="var(--fz-cab)" stroke="var(--fz-cab-b)" stroke-width=".8">
+      <rect x="250" y="66" width="56" height="16" rx="1.5"/><rect x="308" y="66" width="56" height="16" rx="1.5"/><rect x="366" y="66" width="56" height="16" rx="1.5"/>
+    </g>
+    <path d="M246 64h180v3H246z" fill="var(--fz-cab-b)"/>
+    <g stroke="var(--fz-handle)" stroke-width="1.4" stroke-linecap="round" opacity=".6"><path d="M272 71h12M330 71h12M388 71h12"/></g>
+    ${puddle}
+  </svg>`;
+};

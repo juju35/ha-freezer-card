@@ -69,6 +69,7 @@ export const STYLE = `
     --fz-steel-c: #222b36;
     --fz-halo: rgba(0,0,0,.65);
   }
+  .hdr .bg { position: absolute; left: 0; top: 0; width: 100%; height: 82px; }
   .hdr .ground {
     position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
     background: repeating-linear-gradient(90deg, var(--fz-floor) 0 20px, color-mix(in srgb, var(--fz-stroke) 22%, var(--fz-floor)) 20px 21px);
@@ -127,15 +128,15 @@ export const STYLE = `
   .rbtn:hover { color: var(--primary-text-color); }
 
   .fz-m1 { animation: fz-drift 2s ease-out infinite; }
-  .fz-m2 { animation: fz-drift 2s ease-out .65s infinite; }
-  .fz-m3 { animation: fz-drift 2s ease-out 1.3s infinite; }
+  .fz-m2 { animation: fz-drift 2s ease-out -.65s infinite; }
+  .fz-m3 { animation: fz-drift 2s ease-out -1.3s infinite; }
   .fz-puff { transform-box: fill-box; transform-origin: center; }
   .fz-frost path { transform-box: fill-box; transform-origin: center; animation: fz-twinkle 2s ease-in-out infinite; }
-  .fz-frost path:nth-child(2) { animation-delay: .65s; }
-  .fz-frost path:nth-child(3) { animation-delay: 1.3s; }
+  .fz-frost path:nth-child(2) { animation-delay: -.65s; }
+  .fz-frost path:nth-child(3) { animation-delay: -1.3s; }
   .fz-cold { transform-box: view-box; animation: fz-wave 2s ease-in-out infinite; }
   .fz-cascade path { animation: fz-cascade 2s linear infinite; }
-  .fz-cascade path:nth-child(2) { animation-delay: 1s; }
+  .fz-cascade path:nth-child(2) { animation-delay: -1s; }
   .fz-fan { transform-box: fill-box; transform-origin: center; animation: fz-spin 1s linear infinite; }
   .fz-flake { transform-box: fill-box; transform-origin: center; animation: fz-fall 2s ease-in-out infinite; }
   .fz-led { animation: fz-blink 2s ease-in-out infinite; }
@@ -144,6 +145,12 @@ export const STYLE = `
   .fz-gleam { animation: fz-gleam 2s ease-in-out infinite; }
   .fz-orb { animation: fz-glow 2s ease-in-out infinite; }
   .fz-hum { animation: fz-hum .5s ease-in-out infinite; }
+  .fz-steam { animation: fz-steam 2s ease-out infinite; }
+  @keyframes fz-steam { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-5px); } }
+  .fz-drip { animation: fz-drip 1s ease-in infinite; }
+  .fz-drip.q1 { animation-delay: -.33s; }
+  .fz-drip.q2 { animation-delay: -.67s; }
+  @keyframes fz-drip { 0% { opacity: 0; transform: translateY(0); } 20% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
   .fz-alert-ring { animation: fz-alert-ring 2s ease-in-out infinite; }
   @keyframes fz-drift { 0% { opacity: 0; transform: translate(0, -1px); } 35% { opacity: .95; } 100% { opacity: 0; transform: translate(10px, 3px); } }
   @keyframes fz-twinkle { 0%, 100% { opacity: .28; transform: scale(.45) rotate(0deg); } 50% { opacity: 1; transform: scale(1.2) rotate(45deg); } }

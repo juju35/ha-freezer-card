@@ -148,7 +148,7 @@ door: binary_sensor.fridge_door
 
 | State | Light | Dark |
 |---|---|---|
-| Door open — kitchen scene, twinkling frost sparkles, cold underflow, evaporator fan and escaping mist | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open.gif" alt="door open animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open-dark.gif" alt="door open animation, dark" width="400"> |
+| Door open — kitchen worktop with steaming kettle, twinkling frost sparkles, cold underflow, evaporator fan and escaping mist | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open.gif" alt="door open animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/door-open-dark.gif" alt="door open animation, dark" width="400"> |
 | Fridge door open — illuminated shelves, crisper drawer, cascading cool air, frost sparkles and escaping mist | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/fridge-open.gif" alt="fridge door open animation" width="400"> | <img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/screenshots/fridge-open-dark.gif" alt="fridge door open animation, dark" width="400"> |
 
 ### Freezer

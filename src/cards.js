@@ -1,7 +1,7 @@
 // ---------------------------------------------------------------------------
 // Cards: FreezerCard and FreezerMiniCard
 // ---------------------------------------------------------------------------
-import { freezerArtSvg, ringGaugeSvg } from "./artwork.js";
+import { freezerArtSvg, kitchenWallSvg, ringGaugeSvg } from "./artwork.js";
 import { fzPlacePill, ICONS } from "./core.js";
 import { computeFreezerModel, DAY_MS, HISTORY_DAYS, isEntityId } from "./freezer-math.js";
 import { esc, fmtDateShort, fmtDurationMin, fmtNum, intlLocale, lang, svgIcon, t } from "./helpers.js";
@@ -228,6 +228,7 @@ export class FreezerBase extends HTMLElement {
 
     return `
       <div class="hdr${night}${closeBtn ? " has-btn" : ""}">
+        ${kitchenWallSvg(model, { animate })}
         <div class="scene${model.moreInfoEntity ? " clickable" : ""}"${entityAttr}>${freezerArtSvg(model, { animate })}</div>
         <div class="ground"></div>
         <div class="head">

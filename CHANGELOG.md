@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0 - 2026-12-19
+
+### Features
+
+- Illustrated header kitchen extended across the card: worktop with base units, storage jars and a steaming kettle; a critical (warm) freezer now leaves a meltwater puddle with falling drips.
+- Header animations loop seamlessly over 4 s (negative delays, periods dividing 4 s); README GIFs now cover the full loop.
+
 ## 1.1.1 - 2026-12-18
 
 ### Fixes
