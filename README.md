@@ -30,7 +30,7 @@ The cards work **autonomously** from Home Assistant history — give them a `tem
 ## Features
 
 - Two cards: **Freezer** (`custom:freezer-card`) and **Freezer mini** (`custom:freezer-mini-card`), the mini card opening the full card in place
-- **Illustrated 90 px header**: upright freezer, chest freezer or refrigerator (`freezer_type: upright | chest | fridge`) with digital temperature display, frost sparkles, ajar/tilted door and animated cold mist wisps while the door is open; follows Home Assistant's light and dark themes (`illustration_theme` forces day or night), and tapping the scene opens Home Assistant's `more-info` dialog
+- **Illustrated 90 px header**, set in a pantry (preserves, flour, crates of vegetables): upright freezer, chest freezer or refrigerator (`freezer_type: upright | chest | fridge`) with digital temperature display, frost sparkles, ajar/tilted door and animated cold mist wisps while the door is open; follows Home Assistant's light and dark themes (`illustration_theme` forces day or night), and tapping the scene opens Home Assistant's `more-info` dialog
 - **Door-opening tracking**: counts openings today and over 30 days, shows live open duration, and raises a **Door left open** warning after `door_alert_sec` (`120 s` by default)
 - **Temperature excursion analytics**: scans 30 days of temperature history for episodes above `warning_temp` (`-15 °C`) and `critical_temp` (`-10 °C`), reporting total excursion time, longest duration and peak temperature
 - **30-day incident strip & log**: dot-matrix timeline coloring warning and critical excursion days plus a recent incident list (date, duration, peak °C)

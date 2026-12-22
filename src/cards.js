@@ -1,7 +1,8 @@
 // ---------------------------------------------------------------------------
 // Cards: FreezerCard and FreezerMiniCard
 // ---------------------------------------------------------------------------
-import { freezerArtSvg, kitchenWallSvg, ringGaugeSvg } from "./artwork.js";
+import { freezerArtSvg, ringGaugeSvg } from "./artwork.js";
+import { fitScene, pantrySvg, sceneEdge } from "./scene.js";
 import { fzPlacePill, ICONS } from "./core.js";
 import { computeFreezerModel, DAY_MS, HISTORY_DAYS, isEntityId } from "./freezer-math.js";
 import { esc, fmtDateShort, fmtDurationMin, fmtNum, intlLocale, lang, svgIcon, t } from "./helpers.js";
@@ -165,8 +166,9 @@ export class FreezerBase extends HTMLElement {
       const head = hdr.querySelector(".head");
       const row = hdr.querySelector(".trow");
       const ground = hdr.querySelector(".ground");
-      if (head && row) fzPlacePill(head, row, ground);
+      if (head && row) fzPlacePill(head, row, ground, sceneEdge(hdr));
     }
+    fitScene(this.shadowRoot, ".titles :is(.name, .sub, .pill)", 1);
   }
 
   _onOutside() {
@@ -228,7 +230,7 @@ export class FreezerBase extends HTMLElement {
 
     return `
       <div class="hdr${night}${closeBtn ? " has-btn" : ""}">
-        ${kitchenWallSvg(model, { animate })}
+        ${pantrySvg(model, { animate, night: !!night })}
         <div class="scene${model.moreInfoEntity ? " clickable" : ""}"${entityAttr}>${freezerArtSvg(model, { animate })}</div>
         <div class="ground"></div>
         <div class="head">
