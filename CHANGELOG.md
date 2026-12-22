@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 - 2026-12-22
+
+### Features
+- The illustrated header moves from a kitchen to a pantry: shelves of preserves, flour and apples, crates of carrots and potatoes. The three appliances keep their drawing, states and animations, as do the meltwater puddle and the steaming teapot.
+- The pantry fades in right of the text, so a long title stays readable.
+
 ## 1.2.0 - 2026-12-19
 
 ### Features

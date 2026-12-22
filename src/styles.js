@@ -12,8 +12,8 @@ export const STYLE = `
     --fz-idle: var(--secondary-text-color, #9e9e9e);
     --fz-tile: var(--secondary-background-color, rgba(127,127,127,.08));
     --fz-track: color-mix(in srgb, var(--primary-text-color) 12%, transparent);
-    --fz-wall: #eaf4fb;
-    --fz-wall-b: #d7e9f5;
+    --fz-wall: #e8f1f7;
+    --fz-wall-b: #c9dce9;
     --fz-floor: #9fb8c9;
     --fz-body: #e2e8f0;
     --fz-door: #ffffff;
@@ -24,6 +24,7 @@ export const STYLE = `
     --fz-cab-b: #cdd8df;
     --fz-win: #bfe0f7;
     --fz-sky-orb: #ffd65a;
+    --fz-hill: #8ccb6d;
     --fz-steel-a: #e3e7ec;
     --fz-steel-b: #ffffff;
     --fz-steel-c: #d1d8e0;
@@ -53,8 +54,8 @@ export const STYLE = `
     mask-image: linear-gradient(90deg, transparent 0, #000 30%);
   }
   .hdr.night {
-    --fz-wall: #18222c;
-    --fz-wall-b: #111820;
+    --fz-wall: #1f2d3b;
+    --fz-wall-b: #2d3f51;
     --fz-floor: #2c3c4c;
     --fz-body: #1f2937;
     --fz-door: #2b3847;
@@ -64,12 +65,16 @@ export const STYLE = `
     --fz-cab-b: #344354;
     --fz-win: #1b2f52;
     --fz-sky-orb: #f3eed2;
+    --fz-hill: #1f4a3a;
     --fz-steel-a: #2d3947;
     --fz-steel-b: #435266;
     --fz-steel-c: #222b36;
     --fz-halo: rgba(0,0,0,.65);
   }
-  .hdr .bg { position: absolute; left: 0; top: 0; width: 100%; height: 82px; }
+  /* The pantry fades in right of the text (see fitScene). */
+  .hdr .bg { position: absolute; left: 0; top: 0; width: 100%; height: 82px;
+             -webkit-mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); mask-image: linear-gradient(90deg, transparent var(--sf0, 0px), #000 var(--sf1, 34px)); }
+  .hdr.has-btn .bg { left: -40px; }
   .hdr .ground {
     position: absolute; left: 0; right: 0; bottom: 0; height: 8px;
     background: repeating-linear-gradient(90deg, var(--fz-floor) 0 20px, color-mix(in srgb, var(--fz-stroke) 22%, var(--fz-floor)) 20px 21px);
@@ -83,7 +88,7 @@ export const STYLE = `
   .hdr.has-btn .head { right: 184px; }
   .hdr .head > .badge-icon { margin-top: 4px; pointer-events: auto; }
   .hdr .titles { flex: 1 1 auto; padding-top: 4px; }
-  @container fz-card (max-width: 280px) { .hdr .scene { opacity: .35; right: -16px; } .hdr .head { right: 14px; } }
+  @container fz-card (max-width: 280px) { .hdr .bg { display: none; } .hdr .scene { opacity: .35; right: -16px; } .hdr .head { right: 14px; } }
 
   .badge-icon {
     width: 40px; height: 40px; border-radius: 50%; flex: none; display: grid; place-items: center;
