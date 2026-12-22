@@ -5,6 +5,7 @@
 ### Features
 - The illustrated header moves from a kitchen to a pantry: shelves of preserves, flour and apples, crates of carrots and potatoes. The three appliances keep their drawing, states and animations, as do the meltwater puddle and the steaming teapot.
 - The pantry fades in right of the text, so a long title stays readable.
+- The status pill takes its own line under the subtitle when it would cover the pantry.
 
 ## 1.2.0 - 2026-12-19
 
