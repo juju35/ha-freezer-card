@@ -12,6 +12,9 @@
 
 <p align="center"><img src="https://raw.githubusercontent.com/juju35/ha-freezer-card/main/images/icon.svg" alt="Freezer & Fridge Card" width="120"></p>
 
+<p align="center">💛 <b>Free and open source.</b> Support my work with a coffee or a <a href="https://github.com/juju35/ha-freezer-card">star on GitHub ⭐</a><br>
+<a href="https://buymeacoffee.com/julienstep9"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" height="36"></a></p>
+
 Illustrated Lovelace cards for Home Assistant **freezers and refrigerators**: monitor temperature, track daily and 30-day door openings, measure the duration and peak temperature of warm excursions, and inspect a 30-day incident timeline.
 
 The cards work **autonomously** from Home Assistant history — give them a `temperature` sensor (and optionally a `door` contact sensor and smart-plug `power`), and they extract every excursion above `warning_temp`, measure incident durations, count door openings and build the 30-day incident strip automatically.
