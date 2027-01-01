@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Apariencia y comportamiento",
   ed_icon: "Icono personalizado",
   ed_show_history: "Franja de incidentes (30 d)",
-  ed_animations: "Animaciones de frío",
+  ed_animations: "Animaciones",
   ed_compact: "Modo compacto",
   ed_zoom: "Botón de ampliar",
   ed_illustration_theme: "Tema de ilustración",

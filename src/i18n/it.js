@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Aspetto e comportamento",
   ed_icon: "Icona personalizzata",
   ed_show_history: "Barra incidenti (30 g)",
-  ed_animations: "Animazioni freddo",
+  ed_animations: "Animazioni",
   ed_compact: "Modalità compatta",
   ed_zoom: "Pulsante espandi",
   ed_illustration_theme: "Tema illustrazione",

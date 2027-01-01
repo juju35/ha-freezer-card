@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Вид и поведение",
   ed_icon: "Своя иконка",
   ed_show_history: "Шкала инцидентов (30 д)",
-  ed_animations: "Анимации холода",
+  ed_animations: "Анимации",
   ed_compact: "Компактный режим",
   ed_zoom: "Кнопка увеличения",
   ed_illustration_theme: "Тема иллюстрации",

@@ -132,7 +132,7 @@ door: binary_sensor.fridge_door
 | `door_alert_sec` | `120` | Both: seconds before an open door triggers a warning |
 | `icon` | Snowflake | Both: custom MDI icon (e.g. `mdi:fridge-industrial`) |
 | `show_history` | `true` | Both: show the 30-day incident dot-strip timeline |
-| `animations` | `true` | Both: animate escaping cold mist when door is open or in excursion |
+| `animations` | `true` | Both: animate escaping cold mist when door is open or in excursion. `false` stops everything that moves in this card, its transitions too |
 | `compact` | `false` | Full card: hide the 30-day strip and recent incident list |
 | `illustration_theme` | `auto` | Both: `auto` (follow Home Assistant's theme), `day` or `night` |
 | `language` | Home Assistant's | Both: override the card language (22 languages) |

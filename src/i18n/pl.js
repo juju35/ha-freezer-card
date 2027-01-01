@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Wygląd i działanie",
   ed_icon: "Własna ikona",
   ed_show_history: "Pasek zdarzeń (30 d)",
-  ed_animations: "Animacje mrozu",
+  ed_animations: "Animacje",
   ed_compact: "Tryb kompaktowy",
   ed_zoom: "Przycisk powiększenia",
   ed_illustration_theme: "Motyw ilustracji",

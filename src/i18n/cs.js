@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Vzhled a chování",
   ed_icon: "Vlastní ikona",
   ed_show_history: "Pruh událostí (30 d)",
-  ed_animations: "Animace chladu",
+  ed_animations: "Animace",
   ed_compact: "Kompaktní režim",
   ed_zoom: "Tlačítko zvětšení",
   ed_illustration_theme: "Motiv ilustrace",

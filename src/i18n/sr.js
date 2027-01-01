@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Изглед и понашање",
   ed_icon: "Прилагођена икона",
   ed_show_history: "Трака инцидената (30 д)",
-  ed_animations: "Анимације хладноће",
+  ed_animations: "Анимације",
   ed_compact: "Компактан приказ",
   ed_zoom: "Дугме за увећање",
   ed_illustration_theme: "Тема илустрације",

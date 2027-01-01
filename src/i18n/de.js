@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Darstellung & Verhalten",
   ed_icon: "Eigenes Symbol",
   ed_show_history: "30-Tage-Vorfallsleiste",
-  ed_animations: "Kälte-Animationen",
+  ed_animations: "Animationen",
   ed_compact: "Kompaktmodus",
   ed_zoom: "Vergrößerungs-Button",
   ed_illustration_theme: "Illustrationsthema",
