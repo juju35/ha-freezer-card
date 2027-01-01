@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Aspect și comportament",
   ed_icon: "Pictogramă proprie",
   ed_show_history: "Bandă incidente (30 z)",
-  ed_animations: "Animații frig",
+  ed_animations: "Animații",
   ed_compact: "Mod compact",
   ed_zoom: "Buton extindere",
   ed_illustration_theme: "Temă ilustrație",

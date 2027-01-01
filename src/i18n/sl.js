@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Videz in delovanje",
   ed_icon: "Ikona po meri",
   ed_show_history: "Trak dogodkov (30 d)",
-  ed_animations: "Animacije mraza",
+  ed_animations: "Animacije",
   ed_compact: "Kompakten način",
   ed_zoom: "Gumb za povečavo",
   ed_illustration_theme: "Tema ilustracije",

@@ -45,7 +45,7 @@ export default {
   ed_appearance: "Външен вид и поведение",
   ed_icon: "Собствена икона",
   ed_show_history: "Лента инциденти (30 д)",
-  ed_animations: "Анимация на студ",
+  ed_animations: "Анимации",
   ed_compact: "Компактен режим",
   ed_zoom: "Бутон за уголемяване",
   ed_illustration_theme: "Тема на илюстрацията",
